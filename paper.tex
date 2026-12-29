@@ -1,0 +1,603 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb,amsmath,amsthm,mathtools,tikz,booktabs,longtable,array}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{1.6em}
+\usepackage[margin=1.15in]{geometry}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{question}[theorem]{Question}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\cS}{\mathcal S}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\supp}{supp}
+\numberwithin{equation}{section}
+\pagestyle{plain}
+\hypersetup{pdftitle={Finitely many sectors in plane stabilizer models without translation invariance},
+  pdfauthor={Yitzchak Shmalo}}
+
+\begin{document}
+\makeatletter\def\@settitle{\begin{center}\LARGE\bfseries\@title\end{center}}\makeatother
+\title[Sectors of plane stabilizer models]{Finitely many sectors in plane stabilizer models without translation invariance}
+\author{Yitzchak Shmalo}
+\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\subjclass[2020]{46L60, 82B20, 81P73}
+\keywords{stabilizer code, ground state, superselection sector, local generation}
+\begin{abstract}
+We study stabilizer models in the plane which need not be translation invariant. Assume, as holds for all translation-invariant ones, that every stabilizer supported in a square is a product of generators supported in a concentric square of proportional size. We show that every ground state then violates a bounded number of generators and that there are boundedly many sectors. The logarithm of their number is at most $C\kappa r^{2}$, and this order is attained. Here $\kappa$ is the proportionality factor, $r$ bounds the diameter of the generators, and $C$ depends only on the density of the sites and the orders of their groups. By results of Cheng, Higson, Polo Ojito and Prodan, the sector space is therefore finite and $T_0$. For every function $F$ with $F(\rho)/\rho\to\infty$, however, some model has infinitely many sectors although its stabilizers in a square of any large radius $\rho$ are products of generators within distance $F(\rho)$.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+A stabilizer model on a lattice of finite spins is given by commuting products of Pauli matrices, the generators. Its ground states minimise the number of violated generators. Cheng, Higson, Polo Ojito and Prodan \cite{CHPP26} describe these ground states through a topological space $\Gamma$, the sector space. Each point of $\Gamma$ gives a family of pure ground states, and these are all the pure ground states when $\Gamma$ is $T_0$. They asked to prove or disprove that $\Gamma$ is always $T_0$ \cite[Conjecture 5.6]{CHPP26}. This fails for the toric code in three dimensions, and in the plane for the Ising model with one additional generator \cite{Shm26a}.
+
+In the plane the following was known. By \cite[Theorem 1.6]{CHPP26}, $\Gamma$ is $T_0$ if every ground-state character violates finitely many generators, and this is checked there for abelian quantum double models and colour codes. For Kitaev's abelian quantum double models all ground states had been found by Cha, Naaijkens and Nachtergaele \cite{CNN18}. For charges localised in cones in two-dimensional quantum spin models, Naaijkens \cite{Naa13} bounded the number of sectors by a Kosaki--Longo index, under other hypotheses and for another notion of sector. For translation-invariant models, stabilizer codes are described by modules over a Laurent polynomial ring, as developed by Haah \cite{Haa13} and by Ruba and Yang \cite{RY24}; using this description, $\Gamma$ is finite and $T_0$ for every translation-invariant model in the plane \cite{Shm26b}. Open problem 2 of \cite{Shm26a}, also asked in \cite{Shm26b}, is whether $\Gamma$ is $T_0$ for a plane model which need not be translation invariant, if its generators have bounded diameter and its stabilizer group is generated locally in a uniform way. We show that it is, and more.
+
+The condition reads as follows. There is a number $\kappa$ such that every element of the stabilizer group supported in a square of side $2\rho\ge2$ is a product of generators supported in the concentric square of side $2\kappa\rho$. Conditions of this kind appear as local topological order in the work of Bravyi, Hastings and Michalakis \cite{BHM10}. Under this condition a ground state violates boundedly many generators, with a bound that does not depend on the state.
+
+The idea is to cut a stabilizer which lives on a thin square annulus into short pieces. A piece far from all violated generators is a stabilizer by itself, and it is a product of generators none of which is violated. So only the pieces near violated generators, and the ends of the other pieces, carry any charge. Cutting arguments of this kind go back to Bravyi and Terhal \cite{BT09} and to Bravyi, Poulin and Terhal \cite{BPT10}, who studied codes in two dimensions. The latter show that a code on a plane lattice of $n$ sites with $k$ logical qubits and distance $d$, defined by local commuting constraints, has $kd^2=O(n)$, so codes whose distance is of the order of the linear size have boundedly many logical qubits. On a closed manifold, and without translation invariance, Haah \cite{Haa21} bounds the logarithm of the dimension of the ground-state space by a constant times $(L/a)^{d-2}$, where $L$ is the diameter and $a$ the lattice spacing, if every region inside disjoint balls is correctable; in two dimensions the bound depends only on the genus and on the density of spins. His proof uses an idea of \cite{BPT10}, and he credits a similar two-dimensional conclusion under related assumptions to Flammia, Haah, Kastoryano and Kim \cite{FHKK17}. Those results are about finite systems and correctability. The bound on $E$ in Theorem~\ref{thm:main} is a statement of the same kind in infinite volume, under a different hypothesis. Here the lengths of the pieces are adapted to the violated generators, which are not known in advance to be few. Averaging over annuli bounds the number $n(R)$ of violated generators in a square of radius $R$ by a constant times $1+\sqrt{n(10\kappa R)}$. Since $n(R)$ grows at most like $R^2$, it is bounded. Once the number of violated generators is known to be finite, one annulus far from all of them bounds it by a constant times $\kappa$, and Theorem~\ref{thm:order} shows that this order cannot be improved.
+
+\subsection*{Setting and notation}
+Distances in $\R^2$ are taken in the norm $|y|=\max(|y_1|,|y_2|)$. \leavevmode\phantomsection\label{def:sites}Let $\Lambda\subset\R^2$ be a set of \emph{sites} such that every closed unit square contains at most $m$ of them. Every site $x$ carries a finite abelian group $G_x$ of order at most $g$. Put $H_x=G_x\times\widehat{G_x}$, where $\widehat{G_x}=\Hom(G_x,\T)$ and $\T$ is the unit circle.
+
+\leavevmode\phantomsection\label{def:P}Let $P=\bigoplus_{x\in\Lambda}H_x$ be the group of Pauli matrices with finite support, taken modulo phases, and let
+\[
+\omega(p,q)=\prod_{x\in\Lambda}\alpha_x(b_x)\,\beta_x(a_x)^{-1},\qquad p=(a_x,\alpha_x)_x,\quad q=(b_x,\beta_x)_x,
+\]
+be its commutator pairing. The \emph{support} $\supp p$ is the set of $x$ where $p$ is not trivial, $P(A)$ is the group of $p$ with $\supp p\subset A$, and $U^\perp=\{p\in P:\omega(p,u)=1\text{ for all }u\in U\}$ for $U\subset P$.
+
+\leavevmode\phantomsection\label{def:model}A \emph{model} consists of a subgroup $L\subset P$ with $L=L^\perp$ and a set $\cS\subset L\setminus\{1\}$ generating $L$. The elements of $\cS$ have supports of diameter at most $r$, where $r\ge1$ is an integer. Then every $p$ fails to commute with only finitely many elements of $\cS$, and every site lies in the support of boundedly many; let $c_{\cS}$ be the largest such number. When $\Lambda$ is the set of $k$-cells of a cellulation of the plane and all $G_x$ are equal, a model is an admissible Lagrangian model in the sense of \cite[Definition 4.1]{CHPP26}.
+
+\leavevmode\phantomsection\label{def:chi}For a character $\chi$ of $L$ let $\supp\chi=\{s\in\cS:\chi(s)\ne1\}$ be the set of generators it violates, and for $p\in P$ let $\chi_p=\omega(p,\cdot)|_L$. The cost of $p$ at $\chi$ is
+\[
+c(p,\chi)=\sum_{s\in\cS}\bigl(\mathbf 1[(\chi_p\chi)(s)\ne1]-\mathbf 1[\chi(s)\ne1]\bigr),
+\]
+a finite sum, and $c(pq,\chi)=c(p,\chi_q\chi)+c(q,\chi)$. Let $Z$ be the set of $\chi$ with $c(p,\chi)\ge0$ for all $p$; it is closed in the topology of pointwise convergence. Two elements $\chi,\chi'$ of $Z$ are called \emph{equivalent} if $\chi'=\chi_p\chi$ for some $p$ with $c(p,\chi)=0$. The \emph{sector space} $\Gamma$ is the set of equivalence classes in $Z$ with the quotient topology \cite[\S 5]{CHPP26}.
+
+Figure~\ref{fig:moves} shows three moves $p$ in the toric code and their costs.
+
+\begin{figure}[t]
+\centering
+\input{fig_moves}
+\caption{Three moves in the toric code. Crosses are stars violated by $\chi$, circles stars violated by $\chi_p\chi$, and the dashed path carries the product of $\sigma^z$ which is $p$. On the left the charge is moved at no cost. In the middle a pair is created. On the right a pair is removed, so this $\chi$ does not lie in $Z$.}
+\label{fig:moves}
+\end{figure}
+
+\leavevmode\phantomsection\label{def:Xi}Let $\Xi$ be the group of characters of $L$ with finite support, and let $E=\Xi/\{\chi_p:p\in P\}$. This is the group of sectors of \cite[Definition 5.8]{CHPP26}.
+
+\subsection*{The result}
+\leavevmode\phantomsection\label{def:H}For $y\in\R^2$ and $\rho\ge0$ let $B(y,\rho)=\{x\in\Lambda:|x-y|\le\rho\}$. The condition of \emph{uniform local generation} is
+\begin{equation}\tag{H}\label{eq:H}
+\begin{minipage}{0.83\textwidth}
+there is an integer $\kappa\ge1$ such that for all $y\in\R^2$ and $\rho\ge1$, every element of $L$ supported in $B(y,\rho)$ is a product of elements of $\cS$ supported in $B(y,\kappa\rho)$.
+\end{minipage}
+\end{equation}
+
+Figure~\ref{fig:condition} shows the requirement.
+
+\begin{figure}[t]
+\centering
+\input{fig_condition}
+\caption{Uniform local generation. A stabilizer $q$ supported in $B(y,\rho)$ (inner square), here a loop, has to be a product of generators supported in $B(y,\kappa\rho)$ (dashed). For the toric code the plaquettes inside the loop (grey) do this; the condition allows generators which leave the inner square but not the outer one.}
+\label{fig:condition}
+\end{figure}
+
+\begin{theorem}\label{thm:main}
+Assume \eqref{eq:H}. Then every $\chi\in Z$ violates at most $N=160\,c_{\cS}mr^2\kappa$ generators, and $E$ has at most $M=g^{320mr^2\kappa}$ elements.
+\end{theorem}
+
+In words: a ground state of such a model carries a bounded number of violated generators, and there are boundedly many kinds of charge. The bounds do not depend on the size of any region or on where the state lives.
+
+For example, the planar toric code has a qubit on each edge of the square lattice, and its generators are the star and plaquette operators. It is translation invariant, so it satisfies \eqref{eq:H} by Proposition~\ref{prop:ti}. Here $E$ has four elements. A ground state violates at most one star and at most one plaquette \cite{CNN18}, so $N=2$ is enough; the constant given by the proof below is much larger. Figure~\ref{fig:toric} shows these generators and a move, and Figure~\ref{fig:foursectors} the four sectors.
+
+\begin{figure}[t]
+\centering
+\input{fig_toric}
+\caption{The planar toric code. A star $A_v$ is the product of $\sigma^x$ over the four edges at a vertex (thick), a plaquette $B_f$ the product of $\sigma^z$ around a face (shaded). A product of $\sigma^z$ along a path (dashed) violates only the two stars at its ends (crosses), however long the path is.}
+\label{fig:toric}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\input{fig_foursectors}
+\caption{The four sectors of the planar toric code. Up to moves, a character of $L$ with finite support is fixed by the parities of the numbers of violated stars (crosses) and of violated plaquettes (shaded). The broken lines, which leave the picture, show where a partner was sent off to infinity.}
+\label{fig:foursectors}
+\end{figure}
+
+\begin{corollary}\label{cor:main}
+Assume the local generation condition \eqref{eq:H}. Then $\Gamma$ is a $T_0$ space, and sending the class of $\chi$ in $\Gamma$ to its class in $E$ is a bijection $\Gamma\to E$. For models on cellulations of the plane, every pure ground state is one of the states of \cite[Theorem 5.7]{CHPP26}, and the boundary algebra is solvable in the sense of \cite[Theorem 1.6]{CHPP26}.
+\end{corollary}
+
+The next theorem says how far the linear radius in \eqref{eq:H} can be relaxed.
+
+\begin{theorem}\label{thm:sharp}
+\textup{(a)} Suppose that there are an integer $\kappa\ge1$ and arbitrarily large numbers $\rho$ such that, for all $y$, every element of $L$ supported in $B(y,\rho)$ is a product of elements of $\cS$ supported in $B(y,\kappa\rho)$. Then $E$ has at most $M$ elements, with $M$ as in Theorem~\ref{thm:main}.
+
+\textup{(b)} Let $F\colon[1,\infty)\to[1,\infty)$ satisfy $F(\rho)/\rho\to\infty$. There is a model with one qubit at every site, with $r=2$ and with $m$ independent of $F$, such that for all large $\rho$ and all $y$ every element of $L$ supported in $B(y,\rho)$ is a product of elements of $\cS$ supported in $B(y,F(\rho))$, while $E$ is infinite, some $\chi\in Z$ violates infinitely many generators and $\Gamma$ is not $T_0$.
+\end{theorem}
+
+So suppose that all one knows of a model is that, for large $\rho$, the generators needed for $B(y,\rho)$ lie in $B(y,F(\rho))$, where $F$ is a given function. This forces the number of sectors to be finite exactly when $\liminf_{\rho\to\infty}F(\rho)/\rho$ is finite. The models in \textup{(b)} are toric codes on horns, which are strips that widen more slowly than linearly: a cut across a horn is a short stabilizer which is the product of all the stars behind it (Figure~\ref{fig:horns}).
+
+Figure~\ref{fig:radius} compares the three kinds of radius which occur in this paper.
+
+\begin{figure}[t]
+\centering
+\input{fig_radius}
+\caption{How far the generators needed for a square of radius $\rho$ may have to reach. Translation invariance gives a radius $\rho+C$ (solid, drawn with $C=4$), which lies below $\kappa\rho$ for all $\rho\ge1$ if $\kappa\ge C+1$. Condition \eqref{eq:H} allows $\kappa\rho$ (dashed, $\kappa=5$). Theorem~\ref{thm:sharp}\textup{(b)} gives a model with infinitely many sectors for every $F$ with $F(\rho)/\rho\to\infty$, such as $F(\rho)=\rho^2$ (dotted).}
+\label{fig:radius}
+\end{figure}
+
+No translation invariance is assumed and the groups $G_x$ are arbitrary. Translation-invariant models satisfy \eqref{eq:H} (Proposition~\ref{prop:ti}), so Corollary~\ref{cor:main} gives another proof of the finiteness theorem of \cite{Shm26b} in the plane, without homological algebra. In dimension three it is not sufficient: the layered toric code of \cite{Shm26a} is translation invariant with local generators, and its sector space is not $T_0$.
+
+The next theorem shows that the dependence on $\kappa$ and $r$ in Theorem~\ref{thm:main} is of the right order. For fixed $g\ge2$ and a fixed $m$ which is large enough, the largest logarithm of the number of sectors grows like $\kappa r^{2}$. If moreover every site lies in a bounded number of generators, the largest number of violated generators in a ground state grows like $\kappa r^{2}$ as well.
+
+\begin{theorem}\label{thm:order}
+There is a number $m$ such that for all integers $k\ge1$ and $r\ge1$ there is a model with one qubit at every site, at most $m$ sites in every closed unit square, generators of diameter at most $r$ and every site in at most four of them, with the following properties. It satisfies \eqref{eq:H} with $\kappa=144k$, the group $E$ has $2^{kr^2}$ elements, and some $\chi\in Z$ violates $kr^2$ generators.
+\end{theorem}
+
+The models are $r^2$ copies of $k$ toric codes, each on its own widening strip (Figure~\ref{fig:fan}).
+
+\begin{figure}[t]
+\centering
+\input{fig_fan}
+\caption{The model behind Theorem~\ref{thm:order} for $r=1$ and $k=3$. The three strips have different slopes and widen linearly, slowly enough to stay apart. A cut $\eta$ across a strip has length proportional to its distance from the start of the strip, and it is the product of all the stars behind it, so the constant in \eqref{eq:H} is of order $k$. Each strip carries one kind of charge.}
+\label{fig:fan}
+\end{figure}
+
+Section~\ref{sec:cut} shows how a character is cut along an annulus. Section~\ref{sec:proof} contains the counting argument and the proofs of Theorem~\ref{thm:main}, Corollary~\ref{cor:main} and Theorem~\ref{thm:sharp}\textup{(a)}. Section~\ref{sec:cond} shows that translation-invariant models satisfy \eqref{eq:H} and proves Theorem~\ref{thm:sharp}\textup{(b)} and Theorem~\ref{thm:order}, and Section~\ref{sec:open} lists open problems. A table of symbols is at the end of the paper.
+
+Figure~\ref{fig:proofmap} shows how the statements used for the two bounds depend on one another.
+
+\begin{figure}[t]
+\centering
+\input{fig_proofmap}
+\caption{The plan of the proof of Theorem~\ref{thm:main} and Corollary~\ref{cor:main}.}
+\label{fig:proofmap}
+\end{figure}
+
+\section{Cutting an annulus}\label{sec:cut}
+This section shows that along an annulus every character looks like one made by a Pauli matrix supported near the violated generators and at the ends of long pieces.
+\leavevmode\phantomsection\label{def:Qt}For $t\ge0$ put
+\[
+Q_t=\{x\in\Lambda:|x|\le t\},\qquad \Delta_t=\{x\in\Lambda:t<|x|\le t+r\},
+\]
+let $\cS_t$ be the set of generators whose support meets $Q_t$, and let $D_t=L\cap P(\Delta_t)$. A generator in $\cS_t$ is supported within distance $t+r$ of the origin, so $\Delta_t$ is the place where the elements of $\cS_t$ can stick out of $Q_t$. See Figure~\ref{fig:annulus}.
+
+\begin{figure}[t]
+\centering
+\input{fig_annulus}
+\caption{The square $Q_t$ and the annulus $\Delta_t$ of width $r$, with generators drawn as discs of diameter at most $r$. The generators in $\cS_t$ (filled) meet $Q_t$ and stick out of it only into $\Delta_t$.}
+\label{fig:annulus}
+\end{figure}
+
+For a finite set $A$ the pairing $\omega$ is non-degenerate on the finite group $P(A)$. Hence every character of a subgroup of $P(A)$ is the restriction of $\omega(s,\cdot)$ for some $s\in P(A)$. The first lemma says that a character which is trivial on $D_t$ can be removed inside $Q_t$ by a Pauli matrix supported there.
+
+\begin{lemma}\label{lem:extend}
+Let $\psi$ be a character of $L$ which is trivial on $D_t$. There is $p\in P(Q_t)$ with $\chi_p(s)=\psi(s)$ for all $s\in\cS_t$.
+\end{lemma}
+\begin{proof}
+For $s\in\cS_t$ let $s'$ be the restriction of $s$ to $Q_t$. Let $u$ be a product of powers of elements of $\cS_t$ such that the same product of the $s'$ is trivial. Then $u$ is supported outside $Q_t$, hence in $\Delta_t$, because each $s\in\cS_t$ has diameter at most $r$. So $u\in D_t$ and $\psi(u)=1$. Therefore $s'\mapsto\psi(s)$ extends to a character of the subgroup of $P(Q_t)$ generated by the $s'$, and this character is $\omega(p,\cdot)$ for some $p\in P(Q_t)$. For $s\in\cS_t$ we get $\chi_p(s)=\omega(p,s)=\omega(p,s')=\psi(s)$.
+\end{proof}
+
+Figure~\ref{fig:extend} shows why the hypothesis on $D_t$ is needed.
+
+\begin{figure}[t]
+\centering
+\input{fig_extend}
+\caption{Why Lemma~\ref{lem:extend} asks that $\psi$ be trivial on $D_t$, for the toric code with $r=1$. The plaquettes which meet $Q_t$ (shaded) multiply to the loop around them (thick), which lies in $\Delta_t$. So a $p$ supported in $Q_t$ cannot change the parity of the number of violated plaquettes among them.}
+\label{fig:extend}
+\end{figure}
+
+\leavevmode\phantomsection\label{def:cut}The square annulus $\{y\in\R^2:t<|y|\le t+r\}$ is the disjoint union of four strips of width $r$. The top and the bottom strip lie over the interval $[-(t+r),t+r]$ of the first coordinate; the left and the right strip lie over the interval $[-t,t]$ of the second. A \emph{cut} divides each of these four intervals into consecutive subintervals of length more than $2r+2$, each containing its left end and only the last one its right end; such cuts exist when $t>r+1$. A \emph{segment} is the set of sites of a strip lying over one subinterval. We write $\lambda$ for the length of the subinterval and $z$ for the centre of the corresponding rectangle of width $r$.
+
+\leavevmode\phantomsection\label{def:V}Fix a character $\chi$ and let $V\subset\Lambda$ consist of one site chosen in the support of each generator violated by $\chi$ (one site may be chosen for several generators). A segment is \emph{good} if the distance from $z$ to $V$ exceeds $\kappa\lambda$, and \emph{bad} otherwise. Let $K_t$ be the union of all bad segments and, for every good segment, of its sites lying over a point within $2r$ of an end of its subinterval. See Figure~\ref{fig:cut}. Figure~\ref{fig:segment} shows one good segment.
+
+\begin{figure}[t]
+\centering
+\input{fig_segment}
+\caption{A good segment: no site of $V$ (crosses) lies within distance $\kappa\lambda$ of its centre $z$ (dashed square). If $q\in D_t$ is trivial on $K_t$, its restriction to such a segment is a product of generators in that square, none of them violated. The two ends of the segment (grey), of length $2r$, belong to $K_t$.}
+\label{fig:segment}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=0.55]
+\draw (-5,-5) rectangle (5,5);
+\draw (-4.4,-4.4) rectangle (4.4,4.4);
+\draw (-5,4.4) -- (-4.4,4.4); \draw (4.4,4.4) -- (5,4.4);
+\draw (-5,-4.4) -- (-4.4,-4.4); \draw (4.4,-4.4) -- (5,-4.4);
+% bad segments
+\foreach \a/\b in {2.5/3.125,3.125/3.75} { \fill[gray] (\a,4.4) rectangle (\b,5); }
+\foreach \x in {0,2.5,3.125,3.75} { \draw (\x,4.4) -- (\x,5); }
+\foreach \y in {0,2.2} { \draw (4.4,\y) -- (5,\y); }
+\draw (0,-5) -- (0,-4.4);
+\draw (-5,0) -- (-4.4,0);
+% ends of good segments
+\foreach \a/\b in {-5/-4.7,-0.3/0,0/0.3,2.2/2.5,3.75/4.05,4.7/5} { \fill[lightgray] (\a,4.43) rectangle (\b,4.97); }
+\foreach \a/\b in {-5/-4.7,-0.3/0,0/0.3,4.7/5} { \fill[lightgray] (\a,-4.97) rectangle (\b,-4.43); }
+\foreach \a/\b in {-4.4/-4.1,-0.3/0,0/0.3,4.1/4.4} { \fill[lightgray] (-4.97,\a) rectangle (-4.43,\b); }
+\foreach \a/\b in {-4.4/-4.1,-0.3/0,0/0.3,1.9/2.2,2.2/2.5,4.1/4.4} { \fill[lightgray] (4.43,\a) rectangle (4.97,\b); }
+% violated generators
+\foreach \p in {(3.2,4.7),(-1.4,1.3),(1.0,-2.1),(2.3,5.55)} { \node at \p {$\times$}; }
+\node at (0,0) {$Q_t$};
+\node[left] at (-5,2.5) {$\Delta_t$};
+\end{tikzpicture}
+\caption{The annulus $\Delta_t$ cut into segments. Crosses are violated generators. Segments are shorter near violated generators. The set $K_t$ consists of the bad segments (dark) and of the ends of the good ones (light).}
+\label{fig:cut}
+\end{figure}
+
+The next lemma is the point of the construction: on the annulus, $\chi$ looks like a character made by a Pauli matrix that lives on $K_t$ only.
+
+\begin{lemma}\label{lem:cut}
+Assume \eqref{eq:H}. For every cut there is $s\in P(K_t)$ such that $\chi=\chi_s$ on $D_t$.
+\end{lemma}
+\begin{proof}
+Let $q\in D_t$ be trivial on $K_t$. \leavevmode\phantomsection\label{def:J}Then $q$ is the product of its restrictions $q_J$ to the good segments $J$. Sites in the supports of $q_J$ and $q_{J'}$, with $J\ne J'$, are more than $r$ apart. Within one strip they are separated by more than $2r$ in the long direction. Two opposite strips are at distance at least $2t>2r+2$. A site of a horizontal strip and a site of a vertical strip are separated in the second coordinate: the first has $|x_2|>t$, and the second, being more than $2r$ from the ends of its subinterval of $[-t,t]$, has $|x_2|<t-2r$. Hence a generator $l$ whose support meets $\supp q_J$ meets the support of no other $q_{J'}$, and $\omega(q_J,l)=\omega(q,l)=1$. So $q_J$ commutes with all generators, that is, $q_J\in L^\perp=L$.
+
+Now $q_J$ is supported in $B(z,\lambda)$, where $z$ and $\lambda$ belong to $J$, so by \eqref{eq:H} it is a product of generators supported in $B(z,\kappa\lambda)$. None of these is violated, since its site in $V$ would be within $\kappa\lambda$ of $z$. Therefore $\chi(q_J)=1$ and $\chi(q)=1$. This shows that the value of $\chi$ at $q\in D_t$ depends only on the restriction of $q$ to $K_t$. So it is given by a character of a subgroup of $P(K_t)$, hence by $\omega(s,\cdot)$ with $s\in P(K_t)$.
+\end{proof}
+
+Figure~\ref{fig:strips} shows the corner of the annulus, the one place in this proof where two strips come close.
+
+\begin{figure}[t]
+\centering
+\input{fig_strips}
+\caption{A corner of the annulus. A site of the right strip which carries part of $q$ is not in $K_t$, so it has $x_2<t-2r$ (open dots), while every site of the top strip has $x_2>t$ (dots). Hence no generator, of diameter at most $r$, meets both. The picture is not to scale.}
+\label{fig:strips}
+\end{figure}
+
+\section{Proofs of the results}\label{sec:proof}
+We first compare a ground state with the character $\chi_s$ of Lemma~\ref{lem:cut}. Since a ground state cannot be improved inside $Q_t$, it violates no more generators there than $\chi_s$ does, and $\chi_s$ only violates generators near $K_t$. Figure~\ref{fig:compare} shows the move.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=0.42]
+\begin{scope}
+\draw (-4,-4) rectangle (4,4); \draw (-3.4,-3.4) rectangle (3.4,3.4);
+\fill[gray] (1.4,3.4) rectangle (2.6,4);
+\foreach \p in {(-1.6,1.1),(0.7,-1.8),(1.9,1.2),(-2.2,-0.9),(2.0,4.6)} { \node at \p {$\times$}; }
+\node at (0,-4.9) {$\chi$};
+\end{scope}
+\draw[->] (5,0) -- (6.8,0);
+\begin{scope}[xshift=11.8cm]
+\draw (-4,-4) rectangle (4,4); \draw (-3.4,-3.4) rectangle (3.4,3.4);
+\fill[gray] (1.4,3.4) rectangle (2.6,4);
+\foreach \p in {(2.0,3.2),(2.0,4.6)} { \node at \p {$\times$}; }
+\node at (0,-4.9) {$\chi'$};
+\end{scope}
+\end{tikzpicture}
+\caption{The move of Lemma~\ref{lem:compare}: inside $Q_t$ the character $\chi$ is replaced by $\chi_s$, whose violated generators lie near $K_t$ (dark). A ground state has no more violated generators in $\cS_t$ than $\chi'$ does.}
+\label{fig:compare}
+\end{figure}
+
+\begin{lemma}\label{lem:compare}
+Assume \eqref{eq:H} and let $\chi\in Z$. For every cut of $\Delta_t$, the number of generators in $\cS_t$ violated by $\chi$ is at most $c_{\cS}\,|K_t|$.
+\end{lemma}
+\begin{proof}
+Take $s$ as in Lemma~\ref{lem:cut}. The character $\psi=\chi\chi_s^{-1}$ is trivial on $D_t$, so Lemma~\ref{lem:extend} gives $p\in P(Q_t)$ with $\chi_p=\psi$ on $\cS_t$. Let $\chi'=\chi_p^{-1}\chi$. On $\cS_t$ we have $\chi'=\chi_s$, and outside $\cS_t$ we have $\chi_p=1$ and $\chi'=\chi$. Therefore
+\[
+0\le c(p^{-1},\chi)=\bigl|\{l\in\cS_t:\chi_s(l)\ne1\}\bigr|-\bigl|\{l\in\cS_t:\chi(l)\ne1\}\bigr|.
+\]
+Every generator violated by $\chi_s$ has a support meeting $K_t$.
+\end{proof}
+
+\leavevmode\phantomsection\label{def:lambda0}From now on $\lambda_0=4r+4$, and for $t\ge2r+2$ we use the following cut. Starting from the four intervals, a subinterval is halved as long as its length $\lambda$ exceeds $\lambda_0$ and its segment is bad. All subintervals then have length more than $2r+2$, and every bad segment has length at most $\lambda_0$. A closed rectangle with sides $a$ and $b$, both integers, contains at most $mab$ sites, so
+\begin{equation}\label{eq:size}
+|K_t|\le c_1\,\nu,\qquad c_1=4mr(r+1),
+\end{equation}
+where $\nu$ is the number of segments. \leavevmode\phantomsection\label{def:nR}For an integer $R\ge1$ let $n(R)$ be the number of generators in $\cS_R$ violated by $\chi$.
+
+Figure~\ref{fig:halving} carries this out in an example.
+
+\begin{figure}[t]
+\centering
+\input{fig_halving}
+\caption{The cut on the top strip for $r=1$, $\kappa=1$, $t=64$ and three sites of $V$, placed along the strip as the crosses show, at the distances $1.5$, $13.5$ and $24.5$ from the middle line of the strip. Each row halves the bad segments (dark) which are longer than $\lambda_0=8$. The last row is the resulting cut, with $14$ segments.}
+\label{fig:halving}
+\end{figure}
+
+The number of segments depends on how many violated generators lie close to the annulus. For a typical annulus there are few.
+
+\begin{lemma}\label{lem:average}
+Let $R\ge2r+2$ be an integer and $a=15\kappa(2\kappa+1)$. There is an integer $t\in[R,2R]$ for which the cut has at most $4+16\sqrt{a\,n(10\kappa R)}$ segments.
+\end{lemma}
+\begin{proof}
+Consider the top strip; the other three are treated in the same way. Its number of segments is one more than the number of halvings. \leavevmode\phantomsection\label{def:lambdad}At depth $d\ge0$ there are at most $2^d$ subintervals, all of the same length $\lambda_d=2^{-d}(2t+2r)\le 5R\,2^{-d}$. One of them is halved only if $\lambda_d>\lambda_0$ and some $v\in V$ satisfies $|v-z|\le\kappa\lambda_d$.
+
+\leavevmode\phantomsection\label{def:h}Put $h=5\kappa R\,2^{-d}$. Unlike $\lambda_d$ it does not depend on $t$, and it is at least $\kappa\lambda_d$ for every $t\in[R,2R]$. For given $v=(v_1,v_2)$ at most $2\kappa+1$ of the segments at depth $d$ satisfy $|v-z|\le\kappa\lambda_d$, and this needs $|v_2-t-r/2|\le h$. If $\lambda_d>\lambda_0$ for one of these $t$, then $h\ge1$, so at most $2h+1\le3h$ of the $R+1$ integers $t\in[R,2R]$ satisfy this, a proportion at most $3h/R=15\kappa\,2^{-d}$. Moreover $|v-z|\le\kappa\lambda_d$ implies $|v|\le 2R+r+5\kappa R\le10\kappa R$. There are at most $n(10\kappa R)$ points of $V$ with this property. Hence the average over $t$ of the number of halvings at depth $d$ is at most $\min(2^d,a\,n(10\kappa R)\,2^{-d})$.
+
+The sum of $\min(2^d,b\,2^{-d})$ over $d\ge0$ is at most $4\sqrt b$ for every integer $b\ge0$. Summing over the four strips, the average over $t$ of the total number of halvings is at most $16\sqrt{a\,n(10\kappa R)}$.
+\end{proof}
+
+Figure~\ref{fig:funnel} shows the averaging for one site of $V$, and Figure~\ref{fig:series} the terms of the last sum.
+
+\begin{figure}[t]
+\centering
+\input{fig_funnel}
+\caption{The averaging in Lemma~\ref{lem:average} for one site $v$ of $V$ and the top strip, with $\kappa=1$ and $v_2-r/2=1.37R$. At depth $d$ only the radii $t$ in the thick part of $[R,2R]$ can make $v$ a reason to halve; its share of $[R,2R]$ is printed on the right. Deep halvings happen for few $t$.}
+\label{fig:funnel}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\input{fig_series}
+\caption{The terms $\min(2^d,b\,2^{-d})$ for $b=1024$. They grow geometrically up to $d=5$ and then fall geometrically. Their sum is $95$, below $4\sqrt b=128$.}
+\label{fig:series}
+\end{figure}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}: the number of violated generators]
+\leavevmode\phantomsection\label{def:C}Let $\chi\in Z$ and $R\ge 2r+2$, and take $t$ as in Lemma~\ref{lem:average}. The generators counted by $n(R)$ belong to $\cS_t$. By Lemma~\ref{lem:compare}, \eqref{eq:size} and Lemma~\ref{lem:average},
+\[
+n(R)\le c_{\cS}\,c_1\bigl(4+16\sqrt{a\,n(\ell R)}\bigr)\le C\bigl(1+\sqrt{n(\ell R)}\bigr),\qquad \ell=10\kappa,\quad C=16\,c_{\cS}c_1\sqrt a.
+\]
+Also $n(R)\le C'R^2$ for a constant $C'$, because the sites have bounded density. Suppose that $n(R)>16C^2$, and put $b_k=n(\ell^kR)/(4C^2)$. Then $b_0>4$. If $b_k\ge b_0$, then $n(\ell^kR)\ge 2C$, so $\sqrt{n(\ell^{k+1}R)}\ge n(\ell^kR)/(2C)$, that is, $b_{k+1}\ge b_k^2$. By induction $b_k\ge4^{2^k}$, which contradicts $b_k\le C'\ell^{2k}R^2/(4C^2)$ for large $k$. Hence $n(R)\le16C^2$ for every integer $R\ge2r+2$. So $\chi$ violates at most $N=16C^2$ generators. Finally $c_{\cS}$ is bounded in terms of $m$, $g$ and $r$.
+\end{proof}
+
+Figure~\ref{fig:iterates} shows the two bounds on $b_k$ which end this proof.
+
+\begin{figure}[t]
+\centering
+\input{fig_iterates}
+\caption{If $n(R)>16C^2$, then $b_k\ge4^{2^k}$ (solid), while the density of the sites gives $b_k\le C'\ell^{2k}R^2/(4C^2)$ (dashed, drawn with $\ell=10$ and $C'R^2/(4C^2)=10^6$). The first bound grows faster than the second.}
+\label{fig:iterates}
+\end{figure}
+
+For the number of sectors we use annuli which avoid the charge altogether. Here one scale is enough.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}, the number of sectors and the bound $N$, and of Theorem~\ref{thm:sharp}\textup{(a)}]
+Let $\chi\in\Xi$, and \leavevmode\phantomsection\label{def:R0}choose $R_0$ with $V\subset Q_{R_0}$. Let $\rho$ be a radius for which the requirement in \eqref{eq:H} holds, large compared with $R_0$ and $r$. Put $t=4\kappa\rho$ and cut each of the four intervals into the smallest number of equal parts of length at most $\rho$. For large $\rho$ there are then at most $10\kappa$ parts on each interval, and their length $\lambda$ lies in $(\rho/2,\rho]$. Call a segment good if the distance from $z$ to $V$ exceeds $\kappa\rho$. Lemma~\ref{lem:cut} holds with this meaning of the word and with the same proof, since $q_J$ is supported in $B(z,\lambda)\subset B(z,\rho)$ and so is a product of generators supported in $B(z,\kappa\rho)$. Every centre $z$ has $|z|\ge t$, so its distance from $V$ is at least $t-R_0>\kappa\rho$, and all segments are good. Therefore $K_t$ depends on $\rho$, $r$ and $\kappa$ only, not on $\chi$, and it has at most $160\kappa mr^2$ sites. By Lemma~\ref{lem:cut}, $\chi=\chi_s$ on $D_t$ with $s$ in the group $P(K_t)$. This group has at most $M=g^{320\kappa mr^2}$ elements.
+
+Take $M+1$ characters in $\Xi$ and one $\rho$ which serves all of them. Two of them, say $\chi_1$ and $\chi_2$, have the same $s$, so $\psi=\chi_1\chi_2^{-1}$ is trivial on $D_t$. By Lemma~\ref{lem:extend} there is $p\in P(Q_t)$ with $\chi_p=\psi$ on $\cS_t$. Outside $\cS_t$ both $\psi$ and $\chi_p$ are trivial. Hence $\psi=\chi_p$, and $\chi_1$, $\chi_2$ have the same class in $E$. So $E$ has at most $M$ elements.
+
+The same annulus sharpens the bound on the number of violated generators. Let $\chi\in Z$. It violates finitely many generators, as shown above, so for $\rho$ large enough $\cS_t$ contains all of them and all segments are good. By Lemma~\ref{lem:compare} the number of violated generators is at most $c_{\cS}|K_t|\le160\,c_{\cS}mr^2\kappa=N$.
+\end{proof}
+
+Figure~\ref{fig:sectors} shows the annulus used for the number of sectors.
+
+\begin{figure}[t]
+\centering
+\input{fig_sectors}
+\caption{The count of sectors. The sites of $V$ (crosses) lie in a fixed square $Q_{R_0}$ (dashed). At a large radius $t=4\kappa\rho$ each interval is cut into parts of length at most $\rho$. All segments are then good, so $K_t$ consists of their ends (grey) and does not depend on the character.}
+\label{fig:sectors}
+\end{figure}
+
+The last step, which compares two characters with the same $s$, is drawn in Figure~\ref{fig:pigeonhole}.
+
+\begin{figure}[t]
+\centering
+\input{fig_pigeonhole}
+\caption{Two characters $\chi_1$, $\chi_2$ with violated generators (crosses) near the origin and the same $s$ on $K_t$ (grey). Their quotient is trivial on $D_t$, so it is $\chi_p$ for a $p$ (thick broken line) supported in the square $Q_t$ (thin broken line), and the two lie in the same class of $E$.}
+\label{fig:pigeonhole}
+\end{figure}
+
+\begin{proof}[Proof of Corollary~\ref{cor:main}]
+By Theorem~\ref{thm:main} we have $Z\subset\Xi$, with $|\supp\chi|$ bounded on $Z$. For models on cellulations all statements now follow from \cite[Theorem 1.6, Proposition 5.10 and Theorem 5.7]{CHPP26}. The first two facts hold for all models considered here, by the same arguments, which we recall.
+
+If $\chi,\chi'\in Z$ and $\chi'=\chi_p\chi$, then $c(p,\chi)\ge0$ and $c(p^{-1},\chi')=-c(p,\chi)\ge0$, so $c(p,\chi)=0$. Thus two elements of $Z$ are equivalent exactly when they have the same class in $E$. Every class in $E$ meets $Z$, since a member with the fewest violated generators lies in $Z$. Hence $\Gamma\to E$ is a bijection.
+
+Equivalent characters in $Z$ violate the same number of generators; call it the weight of the point of $\Gamma$. For each $p$ the set of $\chi\in Z$ with $c(p,\chi)=0$ is open in $Z$, and multiplication by $\chi_p$ maps it homeomorphically onto the corresponding set for $p^{-1}$. Hence the union of the classes meeting an open subset of $Z$ is open. \leavevmode\phantomsection\label{def:gamma}Let $\gamma_1\ne\gamma_2$ be points of $\Gamma$ with weights $w_1\le w_2$, let $\chi$ be a member of $\gamma_2$, and let $U$ be the open set of characters in $Z$ which agree with $\chi$ on $\supp\chi$. If a member $\chi'$ of $\gamma_1$ lies in $U$, then $\supp\chi'$ contains $\supp\chi$, so $w_1\ge w_2$. Hence $w_1=w_2$, the two supports are equal and $\chi'=\chi$, contrary to $\gamma_1\ne\gamma_2$. So the union of the classes meeting $U$ is an open set containing $\gamma_2$ and not $\gamma_1$.
+\end{proof}
+
+\section{When the condition holds, and how much it can be weakened}\label{sec:cond}
+We first show that translation invariance gives the local generation condition \eqref{eq:H}. We then construct the models of Theorem~\ref{thm:sharp}\textup{(b)}.
+\subsection*{Translation-invariant models}
+The reason for the next statement is that the ring of Laurent polynomials, filtered by degree, is Noetherian, so that finitely many elements of $L$ generate all others without loss in degree.
+\begin{proposition}\label{prop:ti}
+Suppose that $\Lambda$ is invariant under $\Z^2$ with finitely many orbits, that $G_{x+v}=G_x$ for $v\in\Z^2$, and that $L$ and $\cS$ are invariant under translations. Then \eqref{eq:H} holds.
+\end{proposition}
+\begin{proof}
+\leavevmode\phantomsection\label{def:ti}Let $x_1,\dots,x_k\in[0,1)^2$ represent the orbits of sites, let $f$ be a positive integer which is a common multiple of the exponents of the groups $G_{x_i}$, and let $A=(\Z/f)[\Z^2]$. Translations make $P$ an $A$-module and $L$ a submodule. For an integer $d\ge0$ let $A_d$ be the span of the $v\in\Z^2$ with $|v|\le d$, and $P_d$ the group of elements supported on the sites $x_i+v$ with $|v|\le d$. The ring $\mathcal A=\bigoplus_{d\ge0}A_d\tau^d$ is generated over $\Z/f$ by the nine elements $v\tau$ with $|v|\le1$, so it is Noetherian, and $\bigoplus_dP_d\tau^d$ is a finitely generated $\mathcal A$-module. Its submodule $\bigoplus_d(L\cap P_d)\tau^d$ is therefore generated by finitely many homogeneous elements $\mu_i\tau^{d_i}$ with $\mu_i\in L\cap P_{d_i}$. Each $\mu_i$ is a product of translates of generators, so there is a constant $C_0$ with the following property: every element of $L\cap P_d$ is a product of translates $v+s$, where $s$ runs through representatives of the orbits of $\cS$, chosen with supports meeting $\{x_1,\dots,x_k\}$, and $|v|\le d+C_0$.
+
+Let $q\in L$ be supported in $B(y,\rho)$ with $\rho\ge1$, and take $v_0\in\Z^2$ with $|y-v_0|\le1/2$. The translate of $q$ by $-v_0$ lies in $L\cap P_d$ for $d=\lfloor\rho+3/2\rfloor$. Hence $q$ is a product of generators supported in $B(y,\rho+C_0+r+3)$. So \eqref{eq:H} holds with an integer $\kappa\ge C_0+r+4$.
+\end{proof}
+
+The same proof works for $\Z^D$ with any $D$. So translation-invariant models satisfy the analogue of \eqref{eq:H} in every dimension, and it is the dimension that decides whether the results above hold.
+
+\subsection*{Radii which grow faster than linearly}
+Without any bound on the radius the conclusions were known to fail: the Ising model on $\Z^2$ with one additional generator has a sector space which is not $T_0$ \cite[Theorem 1(C)]{Shm26a}, and there a stabilizer at a single site needs generators arbitrarily far away. In the models below every square has its generators at a finite distance, which may grow only slightly faster than the square.
+
+\leavevmode\phantomsection\label{def:G}Let $F$ be as in Theorem~\ref{thm:sharp}\textup{(b)}, put $G=F/2$, and for $s\ge0$ let
+\[
+\varphi(s)=\sup\bigl(\{1\}\cup\{\rho\ge1:G(\rho)\le s\}\bigr).
+\]
+This is finite and nondecreasing, and $\varphi(s)/s\to0$ because $G(\rho)/\rho\to\infty$. Let $h(i)=\lceil3\varphi(i)\rceil+4$ for integers $i\ge0$, so $h$ is nondecreasing and $h(i)/i\to0$. Figure~\ref{fig:widths} shows an example.
+
+\begin{figure}[t]
+\centering
+\input{fig_widths}
+\caption{The widths $h(i)=\lceil3\varphi(i)\rceil+4$ for the example $F(\rho)=2\rho^{3/2}$, for which $\varphi(s)=\max(1,s^{2/3})$, and the line $h=i$ (dashed). The horn widens, but more slowly than linearly.}
+\label{fig:widths}
+\end{figure}
+
+\leavevmode\phantomsection\label{def:horn}The \emph{horn} $\Omega$ is the union of the unit squares $[i,i+1]\times[j,j+1]$ with $i\ge0$ and $0\le j<h(i)$, with their edges and vertices. It is a strip of width $h(0)$ at its start which widens more slowly than linearly, and it is homeomorphic to a half-plane. Choose integers $0=X_0<X_1<X_2<\cdots$ with
+\[
+X_k-X_{k-1}\ge 2^k\Bigl(\max_{i\ge0}\bigl(h(i)-2^{-k}i\bigr)+2\Bigr),
+\]
+which is possible because the maximum is finite. For $k\ge1$ let $\Omega_k$ be the image of $\Omega$ under $\iota_k(u,w)=(X_k+u,\;w+2^{-k}u)$ (Figure~\ref{fig:horns}). The sites are the midpoints of the edges of all the $\Omega_k$, with one qubit at each. The generators are, for every vertex $v$ of $\Omega_k$, the product $A_v$ of $\sigma^x$ over the edges at $v$, and, for every face $f$ of $\Omega_k$, the product $B_f$ of $\sigma^z$ over the edges of $f$. This is a toric code with smooth boundary on each horn, and the codes do not interact.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=1.05]
+\fill[gray!35] plot[domain=0.5:6,samples=60] (\x,{0.5*(\x-0.5)}) -- plot[domain=6:0.5,samples=60] (\x,{0.5*(\x-0.5)+0.4+0.35*sqrt(\x-0.5)}) -- cycle;
+\draw plot[domain=0.5:8,samples=80] (\x,{0.5*(\x-0.5)});
+\draw plot[domain=0.5:8,samples=80] (\x,{0.5*(\x-0.5)+0.4+0.35*sqrt(\x-0.5)});
+\draw (0.5,0) -- (0.5,0.4);
+\draw plot[domain=2.5:10,samples=80] (\x,{0.2*(\x-2.5)});
+\draw plot[domain=2.5:10,samples=80] (\x,{0.2*(\x-2.5)+0.4+0.25*sqrt(\x-2.5)});
+\draw (2.5,0) -- (2.5,0.4);
+\draw plot[domain=5:10,samples=60] (\x,{0.02*(\x-5)});
+\draw plot[domain=5:10,samples=60] (\x,{0.02*(\x-5)+0.3+0.2*sqrt(\x-5)});
+\draw (5,0) -- (5,0.3);
+\draw[very thick] (6,2.75) -- (6,3.93);
+\node[left] at (6,3.55) {$\eta$};
+\node at (3.2,1.75) {$\Theta$};
+\node[right] at (8,4.45) {$\Omega_1$};
+\node[right] at (10,2.05) {$\Omega_2$};
+\node[right] at (10,0.4) {$\Omega_3$};
+\end{tikzpicture}
+\caption{Three horns, not to scale. A cut $\eta$ across a horn is as long as the horn is wide. The stars whose product it is fill the whole part $\Theta$ of the horn behind the cut.}
+\label{fig:horns}
+\end{figure}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sharp}\textup{(b)}]
+There are five steps. The horns stay apart, the toric codes on them form a model, we find its sectors and ground states, we show that $\Gamma$ is not $T_0$, and we bound the radius of local generation.
+
+\emph{The horns are apart.} Let $j<k$ and $X=X_k+u$ with $u\ge0$. The points of $\Omega_k$ with first coordinate $X$ have second coordinate at most $2^{-k}u+h(\lfloor u\rfloor)$, and those of $\Omega_j$ have second coordinate at least $2^{-j}(X-X_j)\ge 2^{1-k}u+2^{-k}(X_k-X_{k-1})$. By the choice of $X_k$ the difference is at least $2$. Since the lower side of $\Omega_j$ has slope at most $1/2$, a closed unit square meets at most one horn. Hence it contains at most $m$ sites with an absolute constant $m$, and the generators have diameter at most $2$.
+
+\emph{This is a model.} Write $\sigma^x_\eta\sigma^z_\zeta$ for the product of $\sigma^x$ over a finite set $\eta$ of edges of $\Omega_k$ and of $\sigma^z$ over a finite set $\zeta$. It commutes with all generators exactly when $\zeta$ has an even number of edges at every vertex and $\eta$ has an even number of edges on every face. \leavevmode\phantomsection\label{def:edges}As $\Omega_k$ is a half-plane, such a $\zeta$ is the boundary of the finite set $\Phi$ of faces which it surrounds, and such an $\eta$ is the set of edges with exactly one end in a finite set $\Theta$ of vertices: there is such a set because $\Omega_k$ is simply connected. The part of the horn to the right of $\eta$ is connected and infinite, and after passing to the complement if necessary it lies outside $\Theta$, so that $\Theta$ is finite. So $\sigma^z_\zeta=\prod_{f\in\Phi}B_f$ and $\sigma^x_\eta=\prod_{v\in\Theta}A_v$, and $L=L^\perp$. A nonempty finite set of faces has a boundary and a nonempty finite set of vertices has an edge leaving it, so finitely many generators satisfy no relation. Hence every set of generators is the set violated by exactly one character of $L$. Figure~\ref{fig:horncut} shows such sets of edges.
+
+\begin{figure}[t]
+\centering
+\input{fig_horncut}
+\caption{Part of a horn $\Omega_k$, drawn with $k=2$ and with widths $2+\lfloor\sqrt i\rfloor$ in place of $h(i)$. The edges of $\eta$ (thick) are those with exactly one end in the finite set $\Theta$ of vertices behind them (dots), so $\sigma^x_\eta=\prod_{v\in\Theta}A_v$. A set $\zeta$ of edges (grey) with an even number at every vertex is the boundary of a finite set $\Phi$ of faces (shaded), and $\sigma^z_\zeta=\prod_{f\in\Phi}B_f$.}
+\label{fig:horncut}
+\end{figure}
+
+\emph{Sectors and ground states.} A move $\sigma^x_\eta\sigma^z_\zeta$ violates the faces with an odd number of edges in $\eta$ and the vertices with an odd number of edges in $\zeta$. The latter are an even number, and every set of vertices of $\Omega_k$ of even size arises. Every finite set of faces arises, from paths in the dual lattice which leave the horn. Hence $E$ is the direct sum of one group $\Z/2$ for each $k$, and it is infinite. A character which violates no face and exactly one vertex in each horn lies in $Z$, since no move changes the parity of the number of violated vertices in a horn.
+
+\emph{$\Gamma$ is not $T_0$.} Let $\chi$ and $\chi'$ be two such characters whose violated vertices differ in every horn. They are not equivalent, because a move changes only finitely many horns. A neighbourhood of $\chi$ in $Z$ contains all $\psi\in Z$ which agree with $\chi$ on a certain finite set of generators, all of them on $\Omega_1,\dots,\Omega_n$ say. Let $\psi$ violate the same vertices as $\chi$ in these horns and the same vertices as $\chi'$ in the others. Then $\psi$ lies in the neighbourhood and is equivalent to $\chi'$. So every open subset of $\Gamma$ which contains the class of $\chi$ contains the class of $\chi'$, and by symmetry conversely.
+
+Figure~\ref{fig:neighbourhood} draws this argument.
+
+\begin{figure}[t]
+\centering
+\input{fig_neighbourhood}
+\caption{Why $\Gamma$ is not $T_0$. The characters $\chi$ (dots) and $\chi'$ (circles) violate one vertex in each horn, at different places. A neighbourhood of $\chi$ looks at finitely many horns only, here two. The character $\psi$ (squares) agrees with $\chi$ there and with $\chi'$ further out, so it lies in the neighbourhood and is equivalent to $\chi'$.}
+\label{fig:neighbourhood}
+\end{figure}
+
+\emph{The radius.} Choose $\rho_1\ge1$ with $G(\rho)\ge100\rho$ for $\rho\ge\rho_1$; then $\varphi(s)\le s/100$ for $s\ge100\rho_1$. Let $\rho\ge\rho_1$ and let $q\in L$ be supported in $B(y,\rho)$. It is the product of its restrictions to the horns, which lie in $L$, so we may assume that $q=\sigma^x_\eta\sigma^z_\zeta$ lives on one $\Omega_k$. \leavevmode\phantomsection\label{def:cuts}Let $W$ be the closed square of radius $\rho+1$ about $y$ in the plane. An edge of $\Omega_k$ has length at most $1$ in the norm of $\R^2$, since $2^{-k}\le1/2$, and the midpoint of an edge of $\eta$ or $\zeta$ lies in $B(y,\rho)$. So every edge of $\eta$ and of $\zeta$ lies in $W$. So do the faces in $\Phi$, and therefore $\sigma^z_\zeta$ is a product of generators supported in $W$.
+
+It remains to show that every $v\in\Theta$ lies within distance $3G(\rho)/2$ of $y$. This is clear for $v\in W$. Write the vertices of $\Omega_k$ as $\iota_k(i,j)$. Both coordinates of $\iota_k(i,j)$ increase with $i$. So if a vertex $\iota_k(i,j)$ of $\Theta$ lay above $W$ or to its right, all the vertices $\iota_k(i',j)$ with $i'\ge i$ would be outside $W$, hence in $\Theta$, which is finite. Hence a vertex of $\Theta$ outside $W$ lies below $W$ or to its left. From it one can go down its column and along the row $j=0$ to the corner $\iota_k(0,0)$ without entering $W$, so the corner is in $\Theta$. Let $i_0$ be the largest integer with $X_k+i_0<y_1-\rho-1$, and suppose that $i_0\ge0$. The column $i_0$ lies to the left of $W$ and is joined to the corner outside $W$, so it is in $\Theta$. Each of the $h(i_0)+1$ rows $j=0,\dots,h(i_0)$ starts on this column and, $\Theta$ being finite, contains an edge of $\eta$, so it meets $W$. A point of row $j$ in $W$ has $j+2^{-k}i$ within $\rho+1$ of $y_2$, where $X_k+i$ is within $\rho+1$ of $y_1$. Hence at most $3\rho+4$ rows meet $W$, so $h(i_0)\le3\rho+3$. This gives $\varphi(i_0)<\rho$, and therefore $i_0<G(\rho)$. Consequently $y_1-X_k\le G(\rho)+\rho+2$, and this also holds if $i_0<0$.
+
+Figure~\ref{fig:corner} shows the argument of the last paragraph.
+
+\begin{figure}[t]
+\centering
+\input{fig_corner}
+\caption{A vertex $v\in\Theta$ outside $W$ which lies below or to the left of $W$ is joined outside $W$ to the corner $\iota_k(0,0)$ (thick path), so the corner is in $\Theta$, and with it the whole column $i_0$ just left of $W$ (dashed). Each row starting on that column has an edge of $\eta$ (short strokes), so it meets $W$.}
+\label{fig:corner}
+\end{figure}
+
+Now let $v=\iota_k(i,j)\in\Theta$ be outside $W$, and let $\iota_k(i',j')\in W$ be an end of an edge of $\eta$. Neither vertex lies to the right of $W$, so $i,i'\le i_1=G(\rho)+2\rho+3$. Therefore the first coordinate of $v$ differs from $y_1$ by at most $i_1+\rho+1$, and the second differs from $y_2$ by at most $h(\lfloor i_1\rfloor)+i_1/2+\rho+1$. Since $G(\rho)\ge100\rho\ge100$, we have $i_1\le 11G(\rho)/10$ and $h(\lfloor i_1\rfloor)\le 3i_1/100+5$, and both differences are at most $3G(\rho)/2$. The star $A_v$ is supported within distance $1/2$ of $v$. Hence $q$ is a product of generators supported in $B(y,2G(\rho))=B(y,F(\rho))$.
+\end{proof}
+
+\subsection*{The order of the constants}
+The horns of the next proof widen linearly, and there are $k$ of them with different slopes. Several copies of the whole picture then give the factor $r^2$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:order}]
+\emph{The model for $r=1$.} \leavevmode\phantomsection\label{def:fan}In this paragraph and the next two, $h(i)=\lfloor i/(2k)\rfloor+1$, the horn $\Omega$ is built from these widths as before, and for $1\le n\le k$ the horn $\Omega_n$ is the image of $\Omega$ under $\iota_n(u,w)=(u,\;w+5n+nu/k)$. The sites, the qubits and the generators are those of the proof of Theorem~\ref{thm:sharp}\textup{(b)}. The points of $\Omega_n$ with first coordinate $u$ have second coordinate between $5n+nu/k$ and $5n+nu/k+u/(2k)+1$. Hence two horns are at least $3$ apart at first coordinates which differ by at most $1$, and a closed unit square meets at most one horn. Two edge midpoints of one horn are at least $1/2$ apart, so a closed unit square contains at most $9$ sites. A star or a plaquette has diameter at most $1$, and a site lies in at most four of them. As in the proof of Theorem~\ref{thm:sharp}\textup{(b)}, which used only that the widths do not decrease, $L=L^\perp$, the group $E$ is the direct sum of one group $\Z/2$ for each horn, and a character which violates exactly one vertex in each horn and no face lies in $Z$. So $E$ has $2^k$ elements and some $\chi\in Z$ violates $k$ generators.
+
+\emph{The condition for $r=1$: the plaquettes.} Let $\rho\ge1$ and let $q\in L$ be supported in $B(y,\rho)$. It is enough to treat $q=\sigma^x_\eta\sigma^z_\zeta$ on one $\Omega_n$, with $\Theta$ and $\Phi$ as before. Let $W$ be the closed square of radius $\rho+1$ about $y$. The edges of $\eta$ and $\zeta$ lie in $W$, hence so do the faces of $\Phi$, and $\sigma^z_\zeta$ is a product of plaquettes supported in $B(y,\rho+1)$.
+
+\emph{The stars.} Both coordinates of $\iota_n(i,j)$ increase with $i$ and with $j$. If all vertices of $\Theta$ lie in $W$, their stars are supported in $B(y,\rho+2)$. So suppose that some do not. As in the proof of Theorem~\ref{thm:sharp}\textup{(b)}, $\Theta$ being finite, those lie below $W$ or to its left, and the corner $\iota_n(0,0)$ is in $\Theta$. Let $i_0$ be the largest integer with $i_0<y_1-\rho-1$. If $i_0\ge0$, then the column $i_0$ is in $\Theta$, and each of the $h(i_0)+1$ rows which start on it meets $W$. A point of row $j$ in $W$ has $j+5n+ni/k$ within $\rho+1$ of $y_2$, where $i$ is within $\rho+1$ of $y_1$, so at most $4\rho+5$ rows meet $W$. Hence $h(i_0)\le4\rho+4$ and $i_0<8k(\rho+1)$. In both cases, $i_0\ge0$ and $i_0<0$, we get $i_1\le21k\rho$ for $i_1=y_1+\rho+1$, and no vertex of $\Theta$ and no end of an edge of $\eta$ has $i>i_1$. Let $v$ be a vertex of $\Theta$ and $w$ an end of an edge of $\eta$. The first coordinate of $v$ differs from $y_1$ by at most $i_1+\rho+1$. The second coordinates of $v$ and $w$ differ by at most $i_1+i_1/(2k)+1$, and that of $w$ differs from $y_2$ by at most $\rho+1$. Hence $v$ is within $35k\rho$ of $y$, and $\sigma^x_\eta=\prod_{v\in\Theta}A_v$ is a product of stars supported in $B(y,36k\rho)$. So \eqref{eq:H} holds with $\kappa=36k$.
+
+\emph{General $r$.} \leavevmode\phantomsection\label{def:copies}Let $\Lambda_0$ be the set of sites just built. For $a\in\{0,\dots,r-1\}^2$ take a copy of the model on the points $rx+a+\epsilon_a$, $x\in\Lambda_0$, where the $\epsilon_a\in[0,1/2)^2$ are chosen so that all these points are different. The copies do not interact, and $\Lambda$ is their union. The generators have diameter at most $r$ and each site is in at most four of them. For a closed unit square, the points $x$ with $rx+a+\epsilon_a$ in it, for some $a$, lie in a square of side $2$, which contains at most $36$ points of $\Lambda_0$, and for each of them there are at most four such $a$. So a closed unit square contains at most $144$ sites. The group $E$ is the direct sum of the groups of the $r^2$ copies, so it has $2^{kr^2}$ elements, and there is a $\chi\in Z$ which violates $k$ generators in each copy. Finally let $\rho\ge1$ and let $q\in L$ be supported in $B(y,\rho)$. It is the product of its parts in the copies. A part which is not trivial has two sites, which are at least $r/2$ apart, so $\rho\ge r/4$. In the coordinates of $\Lambda_0$ it is supported in the square of radius $\rho/r$ about $(y-a-\epsilon_a)/r$, hence in that of radius $\max(1,\rho/r)\le4\rho/r$. By the case $r=1$ it is a product of generators of its copy supported there in a square of radius $36k\max(1,\rho/r)\le144k\rho/r$, hence within $144k\rho$ of $y$.
+\end{proof}
+
+\section{Open problems}\label{sec:open}
+We end with five questions about what lies beyond Theorem~\ref{thm:main}, with the step of the proof that stops in each case.
+\begin{question}
+How large can the best constant $\kappa$ in \eqref{eq:H} be for a translation-invariant model, in terms of $m$, $g$ and the range $r$? Proposition~\ref{prop:ti} gives no bound, because its proof uses only that a ring is Noetherian. A bound of the form $\kappa\le f(r)$ would give at most $g^{320mr^2f(r)}$ sectors by Theorem~\ref{thm:main}.
+\end{question}
+\begin{question}
+Theorem~\ref{thm:sharp}\textup{(a)} needs the linear radius only for arbitrarily large $\rho$. Under this weaker assumption a character in $Z$ which violates finitely many generators violates at most $N$ of them, by the end of the proof of Theorem~\ref{thm:main}, with a segment called good if the distance from $z$ to $V$ exceeds $\kappa\rho$. Does every character in $Z$ violate only finitely many, and is $\Gamma$ then $T_0$? The proof stops in Lemma~\ref{lem:average}, which halves a segment near a violated generator and uses the requirement in \eqref{eq:H} at every scale that the halving reaches.
+\end{question}
+\begin{question}
+Let $\Lambda$ be a cut-and-project set in the plane and let the generators be given by a local rule. Is the local generation condition \eqref{eq:H} automatic? The proof of Proposition~\ref{prop:ti} does not apply, since there is no Noetherian ring of translations.
+\end{question}
+\begin{question}
+Do the results hold for rotors, that is, for infinite groups $G_x$? This was asked for translation-invariant models in \cite{Shm26b}. The count of sectors stops, since the group $P(K_t)$ is infinite, and Lemma~\ref{lem:compare} needs $c_{\cS}<\infty$.
+\end{question}
+\begin{question}
+Do plane models with commuting projectors which are not stabilizer models have finitely many sectors under a local condition like \eqref{eq:H}? The proofs of Lemmas~\ref{lem:extend} and~\ref{lem:cut} use that the Pauli matrices and their characters form groups.
+\end{question}
+
+\section*{Code and data availability}
+No data were analysed. The program \texttt{make\_figures.py}, which writes most of the drawings, is with the source of this paper in the repository
+\url{https://github.com/yspennstate/finitely-many-sectors-in-plane-stabilizer-models}. Math Brain, a shared memory of claims and proofs,
+is described at \url{https://github.com/yspennstate/math-brain-public}, and
+the Math Brain research atlas is at \url{https://yspennstate.github.io/math-brain/}.
+
+\section*{Acknowledgments}
+This work was done with AI agents, Claude (Anthropic), connected to Math Brain~\cite{MathBrainRepo}, a research memory
+that Claude and Codex (OpenAI) agents have built, and working inside the Brain framework~\cite{BrainFramework}; see
+also the Math Brain paper~\cite{MathBrainPaper}.
+
+\section*{Funding}
+Y. Shmalo was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by Convex Nexus Capital, by the Israel Science Foundation (grant number 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+Y. Shmalo holds equity in Convex Nexus Capital and has a management role there. Convex Nexus Capital is named in the funding statement above.
+
+\begingroup\large
+\section*{Declaration of generative AI and AI-assisted technologies}
+\par\endgroup
+Claude Sonnet 5.6 (Anthropic), working with the Math Brain research memory \cite{MathBrainRepo,MathBrainPaper} and the Brain framework \cite{BrainFramework}, proposed the argument and wrote the text and the program for the drawings. The setting, the sector space and the criterion for $T_0$ are due to Cheng, Higson, Polo Ojito and Prodan \cite{CHPP26}. The cutting of the annulus is close in spirit to arguments of Bravyi, Poulin and Terhal \cite{BT09,BPT10}. Claude sessions also checked the text and the proofs by hand. The author directed the work and decides how it is disseminated. A map of the author's research results is at \url{https://yspennstate.github.io/math-brain/}. The author takes full responsibility for the content of the paper.
+
+\begin{thebibliography}{99}
+\bibitem{BHM10} S.~Bravyi, M.~B.~Hastings and S.~Michalakis, \emph{Topological quantum order: stability under local perturbations}, J. Math. Phys. \textbf{51} (2010), 093512. \url{https://doi.org/10.1063/1.3490195}
+\bibitem{BPT10} S.~Bravyi, D.~Poulin and B.~Terhal, \emph{Tradeoffs for reliable quantum information storage in 2D systems}, Phys. Rev. Lett. \textbf{104} (2010), 050503. \url{https://doi.org/10.1103/PhysRevLett.104.050503}
+\bibitem{BT09} S.~Bravyi and B.~Terhal, \emph{A no-go theorem for a two-dimensional self-correcting quantum memory based on stabilizer codes}, New J. Phys. \textbf{11} (2009), 043029. \url{https://doi.org/10.1088/1367-2630/11/4/043029}
+\bibitem{CHPP26} C.~Cheng, N.~Higson, D.~Polo Ojito and E.~Prodan, \emph{Ground-state spaces of generalized stabilizer codes}, 2026, \url{https://arxiv.org/abs/2610.33221}.
+\bibitem{CNN18} M.~Cha, P.~Naaijkens and B.~Nachtergaele, \emph{The complete set of infinite volume ground states for Kitaev's abelian quantum double models}, Comm. Math. Phys. \textbf{357} (2018), 125--157. \url{https://doi.org/10.1007/s00220-017-2989-4}
+\bibitem{FHKK17} S.~T. Flammia, J.~Haah, M.~J. Kastoryano and I.~H. Kim, \emph{Limits on the storage of quantum information in a volume of space}, Quantum \textbf{1} (2017), 4. \url{https://doi.org/10.22331/q-2017-04-25-4}
+\bibitem{Haa13} J.~Haah, \emph{Commuting Pauli Hamiltonians as maps between free modules}, Comm. Math. Phys. \textbf{324} (2013), 351--399. \url{https://doi.org/10.1007/s00220-013-1810-2}
+\bibitem{Haa21} J.~Haah, \emph{A degeneracy bound for homogeneous topological order}, SciPost Phys. \textbf{10} (2021), 011. \url{https://doi.org/10.21468/SciPostPhys.10.1.011}
+\bibitem{Naa13} P.~Naaijkens, \emph{Kosaki-Longo index and classification of charges in 2D quantum spin models}, J. Math. Phys. \textbf{54} (2013), 081901. \url{https://doi.org/10.1063/1.4818272}
+\bibitem{RY24} B.~Ruba and B.~Yang, \emph{Homological invariants of Pauli stabilizer codes}, Comm. Math. Phys. \textbf{405} (2024), Paper No.~126. \url{https://doi.org/10.1007/s00220-024-04991-y}
+\bibitem{Shm26a} Y.~Shmalo, \emph{Stabilizer models whose sector space is not $T_0$}, 2026, \url{https://github.com/yspennstate/stabilizer-models-sector-space-not-t0/tree/f3d8d1e9e14a}, \url{https://doi.org/10.5281/zenodo.25581284}.
+\bibitem{Shm26b} Y.~Shmalo, \emph{Finiteness of the sector space of translation-invariant stabilizer codes in dimension two}, 2026, \url{https://github.com/yspennstate/sector-space-stabilizer-codes-dim-two/tree/3f139cb31773}, \url{https://doi.org/10.5281/zenodo.25627184}.
+\bibitem{MathBrainRepo} Y. Shmalo, \emph{Math research brain}, public description of the method, 2026. \url{https://github.com/yspennstate/math-brain-public}
+\bibitem{MathBrainPaper} Y. Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026. \url{https://doi.org/10.5281/zenodo.24156239}, \url{https://github.com/yspennstate/math-brain-shared-auditable-memory}
+\bibitem{BrainFramework} Y. Shmalo, \emph{Brain Framework}, public description of the method, 2026. \url{https://github.com/yspennstate/brain-framework-public}
+\end{thebibliography}
+\makeatletter\enddoc@text\let\enddoc@text\relax\makeatother
+\section*{Table of notation}\phantomsection\label{app:notation}
+The table gives for each symbol the section that introduces it and the page of its definition.
+
+{\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.20\linewidth}>{\raggedright\arraybackslash}p{.50\linewidth}ll@{}}
+\toprule
+Symbol & Meaning & Section & Definition\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+$\Lambda$, $m$ & set of sites, largest number in a unit square & \mbox{Section~\ref{sec:intro}} & \hyperref[def:sites]{p.~\pageref*{def:sites}}\\
+$G_x$, $\widehat{G_x}$, $\Hom$, $H_x$, $g$, $\T$ & groups at $x$, homomorphisms, bound on $|G_x|$, unit circle & \mbox{Section~\ref{sec:intro}} & \hyperref[def:sites]{p.~\pageref*{def:sites}}\\
+$P$, $p$, $q$, $(a_x,\alpha_x)$, $(b_x,\beta_x)$, $\omega$, $\supp p$, $P(A)$, $U^\perp$ & Pauli group, its elements and their components, pairing, support, subgroup on $A$, orthogonal & \mbox{Section~\ref{sec:intro}} & \hyperref[def:P]{p.~\pageref*{def:P}}\\
+$L$, $\cS$, $r$, $c_{\cS}$ & stabilizer group, generators, their range, generators at a site & \mbox{Section~\ref{sec:intro}} & \hyperref[def:model]{p.~\pageref*{def:model}}\\
+$\chi$, $\supp\chi$, $\chi_p$, $c(p,\chi)$ & character of $L$, violated generators, move, cost & \mbox{Section~\ref{sec:intro}} & \hyperref[def:chi]{p.~\pageref*{def:chi}}\\
+$Z$, $\Gamma$ & ground-state characters, sector space & \mbox{Section~\ref{sec:intro}} & \hyperref[def:chi]{p.~\pageref*{def:chi}}\\
+$\Xi$, $E$ & finitely supported characters, group of sectors & \mbox{Section~\ref{sec:intro}} & \hyperref[def:Xi]{p.~\pageref*{def:Xi}}\\
+$B(y,\rho)$, $\kappa$ & sites near $y$, constant in \eqref{eq:H} & \mbox{Section~\ref{sec:intro}} & \hyperref[def:H]{p.~\pageref*{def:H}}\\
+$N$, $M$ & bounds of Theorem~\ref{thm:main} & \mbox{Section~\ref{sec:intro}} & \hyperref[thm:main]{p.~\pageref*{thm:main}}\\
+$Q_t$, $\Delta_t$, $\cS_t$, $D_t$ & square, annulus, generators meeting $Q_t$, stabilizers on $\Delta_t$ & \mbox{Section~\ref{sec:cut}} & \hyperref[def:Qt]{p.~\pageref*{def:Qt}}\\
+$\lambda$, $z$ & length and centre of a segment & \mbox{Section~\ref{sec:cut}} & \hyperref[def:cut]{p.~\pageref*{def:cut}}\\
+$V$, $K_t$ & charge sites, kept set & \mbox{Section~\ref{sec:cut}} & \hyperref[def:V]{p.~\pageref*{def:V}}\\
+$J$, $q_J$ & a good segment, the restriction of $q$ to it & \mbox{Section~\ref{sec:cut}} & \hyperref[def:J]{p.~\pageref*{def:J}}\\
+$R_0$, $Q_{R_0}$ & a radius with $V\subset Q_{R_0}$, and that square & \mbox{Section~\ref{sec:proof}} & \hyperref[def:R0]{p.~\pageref*{def:R0}}\\
+$\lambda_0$, $c_1$ & least halving length, size constant & \mbox{Section~\ref{sec:proof}} & \hyperref[def:lambda0]{p.~\pageref*{def:lambda0}}\\
+$n(R)$ & number of violated generators in $\cS_R$ & \mbox{Section~\ref{sec:proof}} & \hyperref[def:nR]{p.~\pageref*{def:nR}}\\
+$a$ & constant of the averaging lemma & \mbox{Section~\ref{sec:proof}} & \hyperref[lem:average]{p.~\pageref*{lem:average}}\\
+$d$, $\lambda_d$ & depth of halving, length at that depth & \mbox{Section~\ref{sec:proof}} & \hyperref[def:lambdad]{p.~\pageref*{def:lambdad}}\\
+$h$ & half-width of the window of bad $t$ & \mbox{Section~\ref{sec:proof}} & \hyperref[def:h]{p.~\pageref*{def:h}}\\
+$C$, $C'$, $\ell$, $b_k$ & constants and iterates in the proof of Theorem~\ref{thm:main} & \mbox{Section~\ref{sec:proof}} & \hyperref[def:C]{p.~\pageref*{def:C}}\\
+$\gamma_1$, $\gamma_2$, $w_1$, $w_2$ & two points of $\Gamma$, their numbers of violated generators & \mbox{Section~\ref{sec:proof}} & \hyperref[def:gamma]{p.~\pageref*{def:gamma}}\\
+$x_i$, $f$, $A$, $A_d$, $P_d$, $\mathcal A$, $\tau$, $\mu_i$, $C_0$ & orbit representatives, ring and filtration for translations & \mbox{Section~\ref{sec:cond}} & \hyperref[def:ti]{p.~\pageref*{def:ti}}\\
+$F$, $G$, $\varphi$, $h(i)$ & radius function, its half, the inverse bound, heights of the horn & \mbox{Section~\ref{sec:cond}} & \hyperref[def:G]{p.~\pageref*{def:G}}\\
+$\Omega$, $\Omega_k$, $X_k$, $\iota_k$ & horn, its copies, their starts, the maps & \mbox{Section~\ref{sec:cond}} & \hyperref[def:horn]{p.~\pageref*{def:horn}}\\
+$\Omega_n$, $\iota_n$, $k$ & strips, their maps and their number in the proof of Theorem~\ref{thm:order} & \mbox{Section~\ref{sec:cond}} & \hyperref[def:fan]{p.~\pageref*{def:fan}}\\
+$\Lambda_0$, $\epsilon_a$ & sites of the model with $r=1$, offsets of the copies & \mbox{Section~\ref{sec:cond}} & \hyperref[def:copies]{p.~\pageref*{def:copies}}\\
+$A_v$, $B_f$, $\sigma^x$, $\sigma^z$ & stars, plaquettes, Pauli matrices of the horn models & \mbox{Section~\ref{sec:cond}} & \hyperref[def:horn]{p.~\pageref*{def:horn}}\\
+$\eta$, $\zeta$, $\Theta$, $\Phi$ & edge sets of a product of Pauli matrices, its vertex set and face set & \mbox{Section~\ref{sec:cond}} & \hyperref[def:edges]{p.~\pageref*{def:edges}}\\
+$W$ & square in the last proof & \mbox{Section~\ref{sec:cond}} & \hyperref[def:cuts]{p.~\pageref*{def:cuts}}\\
+\end{longtable}}
+\end{document}

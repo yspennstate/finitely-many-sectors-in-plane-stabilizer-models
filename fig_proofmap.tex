@@ -1,0 +1,16 @@
+\begin{tikzpicture}[scale=1]
+\node[draw,rounded corners,align=center,text width=4.1cm,font=\small] (H) at (-3.0,0.0) {local generation condition \eqref{eq:H}};
+\node[draw,rounded corners,align=center,text width=4.6cm,font=\small] (C) at (-3.0,-2.2) {Lemma~\ref{lem:extend} and Lemma~\ref{lem:cut}: on $D_t$, $\chi=\chi_s$ with $s\in P(K_t)$, and a character trivial on $D_t$ is removed inside $Q_t$};
+\node[draw,rounded corners,align=center,text width=4.1cm,font=\small] (B) at (3.0,-2.2) {Lemma~\ref{lem:average}: some $t\in[R,2R]$ gives few segments};
+\node[draw,rounded corners,align=center,text width=4.1cm,font=\small] (S) at (-3.0,-4.7) {one scale, $t=4\kappa\rho$: at most $M$ sectors};
+\node[draw,rounded corners,align=center,text width=4.1cm,font=\small] (D) at (3.0,-4.7) {Lemma~\ref{lem:compare}: a ground state violates at most $c_{\cS}|K_t|$ generators of $\cS_t$};
+\node[draw,rounded corners,align=center,text width=4.1cm,font=\small] (N) at (3.0,-6.6) {at most $N$ violated generators};
+\node[draw,rounded corners,align=center,text width=5.2cm,font=\small] (T) at (-1.0,-8.2) {$\Gamma$ is finite and $T_0$ (Corollary~\ref{cor:main})};
+\draw[->] (H) -- (C);
+\draw[->] (C) -- (S);
+\draw[->] (C) -- (D);
+\draw[->] (D) -- (N);
+\draw[->] (B.east) .. controls (6.4,-3.2) and (6.4,-5.6) .. (N.north east);
+\draw[->] (N) -- (T);
+\draw[->] (S) -- (T);
+\end{tikzpicture}
